@@ -1,0 +1,63 @@
+
+name = "floo"
+version = "0.1.0"
+description = "Query your apps and deploys from Floo"
+author = "julien040"
+license = "UNLICENSED"
+repository = "https://github.com/julien040/anyquery/tree/main/plugins/floo"
+homepage = "https://github.com/julien040/anyquery/tree/main/plugins/floo"
+type = "anyquery"
+minimumAnyqueryVersion = "0.4.0"
+
+
+[[table]]
+name = "apps"
+description = "List all Floo apps, and their details"
+examples = [
+    "-- List all apps\nSELECT * FROM floo_apps;",
+]
+
+[[table]]
+name = "deploys"
+description = "List all deploys for a Floo app, and their details"
+examples = [
+    "-- List all deploys for a specific app\nSELECT * FROM floo_deploys('app_id');",
+    "-- List all deploys for a specific app by using the app name\nSELECT * FROM floo_deploys JOIN floo_apps ON floo_apps.app_id = floo_deploys.app_id WHERE floo_apps.name='app_name';",
+]
+
+# The user configuration schema
+[[userConfig]]
+name = "api_key"
+description = "A Floo API key (the same key used as the FLOO_KEY bearer token for the Floo API and MCP server). Create one in your Floo account settings"
+type = "string"
+required = true # If the user must provide a value
+
+[[file]]
+platform = "linux/amd64"
+directory = "dist/anyquery_linux_amd64_v1"
+executablePath = "floo"
+
+[[file]]
+platform = "linux/arm64"
+directory = "dist/anyquery_linux_arm64"
+executablePath = "floo"
+
+[[file]]
+platform = "darwin/amd64"
+directory = "dist/anyquery_darwin_amd64_v1"
+executablePath = "floo"
+
+[[file]]
+platform = "darwin/arm64"
+directory = "dist/anyquery_darwin_arm64"
+executablePath = "floo"
+
+[[file]]
+platform = "windows/amd64"
+directory = "dist/anyquery_windows_amd64_v1"
+executablePath = "floo.exe"
+
+[[file]]
+platform = "windows/arm64"
+directory = "dist/anyquery_windows_arm64"
+executablePath = "floo.exe"
